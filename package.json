@@ -1,0 +1,16 @@
+{
+  "name": "com.stormdreams.toolkit",
+  "version": "0.1.0",
+  "displayName": "StormDreams Toolkit",
+  "description": "Reusable systems, patterns, and utilities.",
+  "unity": "6000.3",
+  "author": {
+    "name": "StormDreams"
+  },
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.2",
+    "com.cysharp.memorypack": "1.22.0",
+    "com.cysharp.zlinq": "1.6.1",
+    "com.cysharp.zstring": "2.6.0"
+  }
+}
