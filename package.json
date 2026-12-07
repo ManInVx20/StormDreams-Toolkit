@@ -8,9 +8,6 @@
     "name": "StormDreams"
   },
   "dependencies": {
-    "com.unity.nuget.newtonsoft-json": "3.2.2",
-    "com.cysharp.memorypack": "1.22.0",
-    "com.cysharp.zlinq": "1.6.1",
-    "com.cysharp.zstring": "2.6.0"
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
   }
 }

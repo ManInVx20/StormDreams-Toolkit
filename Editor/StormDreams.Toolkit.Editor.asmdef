@@ -2,8 +2,7 @@
     "name": "StormDreams.Toolkit.Editor",
     "rootNamespace": "",
     "references": [
-        "GUID:ceb65db5874bad843acf58a62c91526a",
-        "GUID:33661e06c33d31b4c9223810bf503247"
+        "GUID:ceb65db5874bad843acf58a62c91526a"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

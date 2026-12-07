@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using StormDreams.Toolkit.Core;
 using StormDreams.Toolkit.Utilities;
 using UnityEngine;
-using ZLinq;
 
 namespace StormDreams.Toolkit.Data
 {
@@ -12,20 +11,16 @@ namespace StormDreams.Toolkit.Data
     /// </summary>
     public class DataManager : PersistentMonoSingleton<DataManager>
     {
-        [Tooltip("File format used to save and load data. Read once in Awake; changing it at runtime has no effect.")]
-        [SerializeField]
-        private FileFormat _saveFileFormat = FileFormat.Binary;
-
         private IDataService _dataService;
 
         /// <summary>
-        /// Initializes the file data service for the selected save format.
+        /// Initializes the JSON file data service.
         /// </summary>
         protected override void Awake()
         {
             base.Awake();
 
-            _dataService = CreateDataService(_saveFileFormat);
+            _dataService = new JsonFileDataService();
         }
 
         /// <summary>
@@ -128,7 +123,7 @@ namespace StormDreams.Toolkit.Data
 
             foreach (var target in targets)
             {
-                var data = dataList.AsValueEnumerable().FirstOrDefault(d => d.Id == target.Id);
+                var data = FindById(dataList, target.Id);
 
                 if (data == null)
                 {
@@ -142,24 +137,17 @@ namespace StormDreams.Toolkit.Data
             SDLogger.Success($"Successfully bound {targets.Length} item(s) for collection type {typeof(TData).Name}.");
         }
 
-        private static IDataService CreateDataService(FileFormat fileFormat)
+        private static TData FindById<TData>(IList<TData> dataList, SerializableGuid id) where TData : ISavable
         {
-            switch (fileFormat)
+            foreach (var data in dataList)
             {
-                case FileFormat.Json:
-                    return new JsonFileDataService();
-                default:
-                    return new BinaryFileDataService();
+                if (data.Id == id)
+                {
+                    return data;
+                }
             }
-        }
-    }
 
-    /// <summary>
-    /// File format used by <see cref="DataManager"/>. Keep values stable: they are serialized in scenes and prefabs.
-    /// </summary>
-    public enum FileFormat
-    {
-        Binary = 0,
-        Json = 1
+            return default;
+        }
     }
 }

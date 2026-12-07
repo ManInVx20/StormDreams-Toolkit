@@ -1,8 +1,6 @@
 using System;
-using Cysharp.Text;
 using UnityEditor;
 using UnityEngine;
-using ZLinq;
 
 namespace StormDreams.Toolkit.Utilities.Editor
 {
@@ -56,12 +54,13 @@ namespace StormDreams.Toolkit.Utilities.Editor
 
         private static void Copy(SerializedProperty property)
         {
-            if (GetGuidParts(property).AsValueEnumerable().Any(x => x == null))
+            if (Array.Exists(GetGuidParts(property), part => part == null))
             {
                 return;
             }
 
-            var guid = BuildGuidString(GetGuidParts(property));
+            // Paste expects the 32-character form, without the display dashes.
+            var guid = BuildGuidString(GetGuidParts(property)).Replace("-", string.Empty);
             EditorGUIUtility.systemCopyBuffer = guid;
             SDLogger.Info($"GUID copied to clipboard: {guid}");
         }
@@ -145,16 +144,8 @@ namespace StormDreams.Toolkit.Utilities.Editor
 
         private static string BuildGuidString(SerializedProperty[] guidParts)
         {
-            var sb = ZString.CreateStringBuilder();
-            sb.AppendFormat("{0:X8}", guidParts[0].uintValue);
-            sb.Append("-");
-            sb.AppendFormat("{0:X8}", guidParts[1].uintValue);
-            sb.Append("-");
-            sb.AppendFormat("{0:X8}", guidParts[2].uintValue);
-            sb.Append("-");
-            sb.AppendFormat("{0:X8}", guidParts[3].uintValue);
-
-            return sb.ToString();
+            return $"{guidParts[0].uintValue:X8}-{guidParts[1].uintValue:X8}-" +
+                   $"{guidParts[2].uintValue:X8}-{guidParts[3].uintValue:X8}";
         }
     }
 }
