@@ -22,7 +22,7 @@ Open **Window > Package Manager > + > Install package from git URL** and enter:
 https://github.com/ManInVx20/StormDreams-Toolkit.git
 ```
 
-Append `#<tag>` to pin a version, for example `#v0.1.0`.
+Append `#<tag>` to pin a version, for example `#v0.2.0`.
 
 ## Dependencies
 
